@@ -974,7 +974,7 @@ final class Bot
 
     private function askDuration(): void
     {
-        $index = (int) $this->s['duration_index'];
+        $index = (int) $this->s[self::FIELD_KEY_DURATION_INDEX];
         $this->s['step'] = 'duration';
         $this->s['token'] = $this->token();
         $text = $this->l('Сколько времени займёт задача?', 'How long will the task take?');
