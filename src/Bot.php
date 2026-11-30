@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_TASK_ID = 'task_id';
+
     private const FIELD_KEY_FAILED = 'failed';
 
     private const FIELD_KEY_ACTION = 'action';
@@ -1250,7 +1252,7 @@ final class Bot
             if ($a === 'yes') {
                 $this->db->run(
                     "DELETE FROM tasks WHERE user_id=? AND id=? AND revision=? AND status='active'",
-                    [$this->user, $this->s['task_id'], $this->s['revision']],
+                    [$this->user, $this->s[self::FIELD_KEY_TASK_ID], $this->s['revision']],
                 );
             }
             $this->s = [];
