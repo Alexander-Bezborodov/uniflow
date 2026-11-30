@@ -1058,7 +1058,7 @@ final class Bot
     {
         $index = (int) ($this->s['priority_index'] ?? 0);
         $this->s['drafts'][$index]['importance'] = $value;
-        $this->s['drafts'][$index]['importance_visible'] = (int) $visible;
+        $this->s['drafts'][$index][self::FIELD_KEY_IMPORTANCE_VISIBLE] = (int) $visible;
         $index++;
         if ($index < count($this->s['drafts'])) {
             $this->s['priority_index'] = $index;
