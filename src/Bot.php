@@ -1008,7 +1008,7 @@ final class Bot
 
     private function askPriority(): void
     {
-        $index = (int) ($this->s['priority_index'] ?? 0);
+        $index = (int) ($this->s[self::FIELD_KEY_PRIORITY_INDEX] ?? 0);
         $this->s['step'] = 'priority';
         $this->s['token'] = $this->token();
         $text = $this->l('Какая важность у задачи?', 'How important is the task?');
