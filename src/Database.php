@@ -108,7 +108,7 @@ final class Database
         if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $settings[self::FIELD_KEY_NAME])) {
             throw new \RuntimeException('Set valid DB_NAME in .env');
         }
-        if ($settings['user'] === '' || preg_match('/[\r\n]/', $settings['user'])) {
+        if ($settings[self::FIELD_KEY_USER] === '' || preg_match('/[\r\n]/', $settings['user'])) {
             throw new \RuntimeException('Set DB_USER in .env');
         }
         if (preg_match('/[\r\n]/', $settings['pass'])) {
