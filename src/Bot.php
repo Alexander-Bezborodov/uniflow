@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_COMPLETED_AT = 'completed_at';
+
     private const FIELD_KEY_REQUEST_MESSAGE_ID = 'request_message_id';
 
     private const FIELD_KEY_REVISION = 'revision';
@@ -1674,7 +1676,7 @@ final class Bot
             if ($t['status'] === 'completed') {
                 $done++;
                 if (
-                    $t['completed_at'] &&
+                    $t[self::FIELD_KEY_COMPLETED_AT] &&
                     strtotime($t['completed_at']) <= strtotime($t['deadline'])
                 ) {
                     $on++;
