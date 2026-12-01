@@ -120,7 +120,7 @@ final class Worker
                     $method = 'sendMessage';
                     if (!isset($thinking['payload'][self::FIELD_KEY_REPLY_MARKUP]['keyboard'])) {
                         $method = 'editMessageText';
-                        $errorPayload['message_id'] = $thinkingMessageId;
+                        $errorPayload[self::FIELD_KEY_MESSAGE_ID] = $thinkingMessageId;
                     }
                     $this->telegram->request($method, $errorPayload);
                 } catch (\Throwable $ignored) {
