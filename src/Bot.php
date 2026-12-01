@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_PREPARE = 'prepare';
+
     private const FIELD_KEY_COMPLETED_AT = 'completed_at';
 
     private const FIELD_KEY_REQUEST_MESSAGE_ID = 'request_message_id';
@@ -1816,7 +1818,7 @@ final class Bot
         $text = $this->l('✨ <b>С чего начать</b>', '✨ <b>Where to start</b>');
         $reasonClauses = $this->language === 'en' ? [
             'deadline' => 'it has the closest deadline',
-            'prepare' => 'this will spread out the workload',
+            self::FIELD_KEY_PREPARE => 'this will spread out the workload',
             'importance' => 'it has high importance',
             self::FIELD_KEY_VOLUME => 'it will take more time',
         ] : [
