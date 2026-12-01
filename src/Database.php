@@ -111,7 +111,7 @@ final class Database
         if ($settings[self::FIELD_KEY_USER] === '' || preg_match('/[\r\n]/', $settings['user'])) {
             throw new \RuntimeException('Set DB_USER in .env');
         }
-        if (preg_match('/[\r\n]/', $settings['pass'])) {
+        if (preg_match('/[\r\n]/', $settings[self::FIELD_KEY_PASS])) {
             throw new \RuntimeException('Set valid DB_PASS in .env');
         }
         return $settings;
