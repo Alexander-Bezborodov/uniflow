@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_REQUEST_MESSAGE_ID = 'request_message_id';
+
     private const FIELD_KEY_REVISION = 'revision';
 
     private const FIELD_KEY_TASK_ID = 'task_id';
@@ -1345,7 +1347,7 @@ final class Bot
             } elseif ($a === 'delete_data_yes') {
                 $messageIds = array_filter([
                     $this->editMessageId,
-                    $this->s['request_message_id'] ?? null,
+                    $this->s[self::FIELD_KEY_REQUEST_MESSAGE_ID] ?? null,
                 ], 'is_int');
                 $this->db->deleteUserData($this->user);
                 $this->s = [];
