@@ -316,7 +316,7 @@ final class Dates
         }
         if (
             !isset($t[self::FIELD_KEY_IMPORTANCE]) ||
-            !is_int($t['importance']) ||
+            !is_int($t[self::FIELD_KEY_IMPORTANCE]) ||
             $t['importance'] < 1 ||
             $t['importance'] > 3
         ) {
