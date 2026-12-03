@@ -986,7 +986,7 @@ final class Bot
     {
         $index = (int) $this->s[self::FIELD_KEY_DURATION_INDEX];
         $this->s['step'] = 'duration';
-        $this->s['token'] = $this->token();
+        $this->s[self::FIELD_KEY_TOKEN] = $this->token();
         $text = $this->l('Сколько времени займёт задача?', 'How long will the task take?');
         if (count($this->s['drafts']) > 1) {
             $text .= "\n" . ($index + 1) . '/' . count($this->s['drafts']) . ' - ' . Emojis::escape($this->s['drafts'][$index]['title']);
