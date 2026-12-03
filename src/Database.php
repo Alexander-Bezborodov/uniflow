@@ -559,7 +559,7 @@ final class Database
             'chat_id' => $id,
             'photo' => $photo,
             'caption' => Emojis::render($caption),
-            'parse_mode' => 'HTML',
+            self::FIELD_KEY_PARSE_MODE => 'HTML',
         ];
         if ($keyboard !== null) {
             $payload['reply_markup'] = $keyboard;
