@@ -160,7 +160,7 @@ final class Parser
             ];
 
             if (
-                isset($t['deadline']) &&
+                isset($t[self::FIELD_KEY_DEADLINE]) &&
                 is_string($t['deadline']) &&
                 preg_match(
                     '~^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$~D',
