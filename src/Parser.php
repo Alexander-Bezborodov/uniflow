@@ -155,7 +155,7 @@ final class Parser
                 'title' => $title,
                 'subject' => $t['subject'] ?? null,
                 self::FIELD_KEY_DEADLINE => null,
-                'estimated_minutes' => null,
+                self::FIELD_KEY_ESTIMATED_MINUTES => null,
                 'importance' => 2,
             ];
 
