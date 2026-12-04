@@ -55,7 +55,7 @@ final class GigaChat
             isset($cached[self::FIELD_KEY_ACCESS_TOKEN], $cached[self::FIELD_KEY_EXPIRES_AT]) &&
             $cached['expires_at'] > time() + 60
         ) {
-            return $cached['access_token'];
+            return $cached[self::FIELD_KEY_ACCESS_TOKEN];
         }
         $scope = $this->config->get('GIGACHAT_SCOPE', 'GIGACHAT_API_PERS');
         if (
