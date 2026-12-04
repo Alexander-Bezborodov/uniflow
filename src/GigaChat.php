@@ -157,7 +157,7 @@ final class GigaChat
                     'certs/russian_trusted_root_ca.pem',
                 ),
             );
-            if ($r['status'] === 401 && $i === 0) {
+            if ($r[self::FIELD_KEY_STATUS] === 401 && $i === 0) {
                 continue;
             }
             if ($r['status'] !== 200) {
