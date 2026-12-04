@@ -672,7 +672,7 @@ final class Bot
             self::FIELD_KEY_AUTO_SAVE => count($drafts) === 1,
             'source' => 'GigaChat',
         ];
-        foreach ($this->s['drafts'] as &$draft) {
+        foreach ($this->s[self::FIELD_KEY_DRAFTS] as &$draft) {
             $draft['importance'] = 2;
             $draft[self::FIELD_KEY_DURATION_VISIBLE] = empty($draft['estimated_minutes']) ? 0 : 1;
         }
