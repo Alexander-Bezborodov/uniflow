@@ -53,7 +53,7 @@ final class GigaChat
         if (
             !$refresh &&
             isset($cached[self::FIELD_KEY_ACCESS_TOKEN], $cached[self::FIELD_KEY_EXPIRES_AT]) &&
-            $cached['expires_at'] > time() + 60
+            $cached[self::FIELD_KEY_EXPIRES_AT] > time() + 60
         ) {
             return $cached[self::FIELD_KEY_ACCESS_TOKEN];
         }
