@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Parser
 {
+    private const FIELD_KEY_TASKS = 'tasks';
+
     private const FIELD_KEY_IMPORTANCE = 'importance';
 
     private const FIELD_KEY_ESTIMATED_MINUTES = 'estimated_minutes';
@@ -111,7 +113,7 @@ final class Parser
             $text,
         );
         if (
-            !isset($r['tasks']) ||
+            !isset($r[self::FIELD_KEY_TASKS]) ||
             !is_array($r['tasks']) ||
             !$r['tasks'] ||
             count($r['tasks']) > 10
