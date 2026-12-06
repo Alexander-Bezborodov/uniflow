@@ -299,7 +299,7 @@ final class Worker
                 }
                 $progress = $this->telegram->request(isset($p['message_id']) ? 'editMessageText' : 'sendMessage', $loading);
                 if (!empty($progress[self::FIELD_KEY_OK]) && !isset($p['message_id']) && isset($progress[self::FIELD_KEY_RESULT]['message_id'])) {
-                    $p['message_id'] = (int) $progress['result']['message_id'];
+                    $p['message_id'] = (int) $progress[self::FIELD_KEY_RESULT]['message_id'];
                     $this->db->run('UPDATE outbox SET payload=? WHERE id=?', [
                         json_encode($p, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $r['id'],
                     ]);
