@@ -51,7 +51,7 @@ final class Telegram
         if (
             $response['status'] < 200 ||
             $response['status'] >= 300 ||
-            !isset($response[self::FIELD_KEY_DATA]['status'], $response['data']['body']) ||
+            !isset($response[self::FIELD_KEY_DATA]['status'], $response[self::FIELD_KEY_DATA]['body']) ||
             !is_string($response['data']['body'])
         ) {
             throw new \RuntimeException('invalid_relay_response');
