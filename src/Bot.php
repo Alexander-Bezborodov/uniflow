@@ -811,7 +811,7 @@ final class Bot
             $rows[] = [$this->l('Оставить', 'Keep')];
         }
         $rows[] = [$this->l('Отмена', 'Cancel')];
-        if (count($this->s['drafts']) > 1) {
+        if (count($this->s[self::FIELD_KEY_DRAFTS]) > 1) {
             $text =
                 $this->l('Задача ', 'Task ') .
                 ($this->s[self::FIELD_KEY_INDEX] + 1) .
