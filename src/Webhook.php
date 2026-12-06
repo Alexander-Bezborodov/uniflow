@@ -59,7 +59,7 @@ final class Webhook
         if (
             !is_array($u) ||
             !isset($u[self::FIELD_KEY_UPDATE_ID]) ||
-            !is_int($u['update_id']) ||
+            !is_int($u[self::FIELD_KEY_UPDATE_ID]) ||
             $u['update_id'] < 0
         ) {
             return 400;
