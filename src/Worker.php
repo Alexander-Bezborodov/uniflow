@@ -172,7 +172,7 @@ final class Worker
             foreach ($overdue as $t) {
                 $english = ($t[self::FIELD_KEY_LANGUAGE] ?? 'ru') === 'en';
                 $payload = [
-                    'chat_id' => (int) $t[self::FIELD_KEY_USER_ID],
+                    self::FIELD_KEY_CHAT_ID => (int) $t[self::FIELD_KEY_USER_ID],
                     'text' => Emojis::render(
                         ($english ? '⚠ <b>You missed a task deadline</b>' : '⚠ <b>Вы просрочили задачу</b>') .
                             "\n" .
