@@ -217,7 +217,7 @@ final class Worker
                 if ($hours === null) {
                     continue;
                 }
-                $english = ($t['language'] ?? 'ru') === 'en';
+                $english = ($t[self::FIELD_KEY_LANGUAGE] ?? 'ru') === 'en';
                 $remaining = $seconds <= 1800
                     ? self::remainingMinutes((int) ceil($seconds / 60), $english)
                     : ($english ? "No more than $hours hours left." : "Осталось не более $hours ч.");
