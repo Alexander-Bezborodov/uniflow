@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Worker
 {
+    private const FIELD_KEY_MONTH = 'month';
+
     private const FIELD_KEY_REMINDER_HOURS = 'reminder_hours';
 
     private const FIELD_KEY_METHOD = 'method';
@@ -308,7 +310,7 @@ final class Worker
                 error_log('Calendar loading: ' . get_class($e));
             }
             try {
-                $photo = TaskCalendar::prepare($this->config, $this->db, $this->telegram, (int) $p['chat_id'], $p['month']);
+                $photo = TaskCalendar::prepare($this->config, $this->db, $this->telegram, (int) $p['chat_id'], $p[self::FIELD_KEY_MONTH]);
                 $p[self::FIELD_KEY_RICH_MESSAGE] = ['html' => '<img src="' . htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') . '"><p>' . nl2br($p['text'] ?? '', false) . '</p>'];
                 unset($p['month'], $p['text']);
                 $method = isset($p['message_id']) ? 'editMessageText' : 'sendRichMessage';
