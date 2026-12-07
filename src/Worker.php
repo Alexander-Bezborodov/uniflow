@@ -276,7 +276,7 @@ final class Worker
                 $t['telegram_blocked'] ||
                 ($hours === 0 && ($seconds > 0 || $t['overdue_sent'])) ||
                 ($hours !== 0 && $seconds <= 0) ||
-                ($hours === 2 && $t['reminder_3h_sent']) ||
+                ($hours === 2 && $t[self::FIELD_KEY_REMINDER_3H_SENT]) ||
                 ($hours !== 0 && $hours !== 2 && ($seconds <= 7200 || $t['reminder_24h_sent']))
             ) {
                 $this->db->run('DELETE FROM outbox WHERE id=?', [$r['id']]);
