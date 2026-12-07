@@ -374,7 +374,7 @@ final class Worker
             } elseif ($code === 400 && $r['method'] === 'editMessageText' &&
                 preg_match("~message (?:can.t be edited|to edit not found)~i", $result['description'] ?? '')) {
                 unset($p['message_id']);
-                $fallbackMethod = isset($p['rich_message']) ? 'sendRichMessage' : 'sendMessage';
+                $fallbackMethod = isset($p[self::FIELD_KEY_RICH_MESSAGE]) ? 'sendRichMessage' : 'sendMessage';
                 $this->db->run('UPDATE outbox SET method=?,payload=?,attempts=0,available_at=0 WHERE id=?', [
                     $fallbackMethod, json_encode($p, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), $r['id'],
                 ]);
