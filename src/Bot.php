@@ -789,7 +789,7 @@ final class Bot
         $this->s['field'] = $field;
         $prompts = $this->language === 'en' ? [
             'title' => 'What is the task called?',
-            'subject' => 'Which subject? You can skip it.',
+            self::FIELD_KEY_SUBJECT => 'Which subject? You can skip it.',
             'deadline' => 'When is it due? For example: tomorrow at 18:00 or 10.09.2026. Without a time, 23:59 is used.',
             'estimated_minutes' => 'How much time is needed? For example: 30 minutes or 1.5 hours.',
             'importance' => 'How important is the task?',
