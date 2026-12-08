@@ -158,7 +158,7 @@ final class Bot
         $state = $this->db->state($from['id']);
         $now = $this->config->now();
         $text = $u[self::FIELD_KEY_MESSAGE][self::FIELD_KEY_TEXT] ?? '';
-        $callback = $u['callback_query'][self::FIELD_KEY_DATA] ?? '';
+        $callback = $u[self::FIELD_KEY_CALLBACK_QUERY][self::FIELD_KEY_DATA] ?? '';
         $user = $this->db->one('SELECT ai_consent,language,timezone FROM users WHERE telegram_id=?', [$from['id']]);
         if (!empty($user[self::FIELD_KEY_TIMEZONE])) {
             $now = $now->setTimezone(new \DateTimeZone($user['timezone']));
