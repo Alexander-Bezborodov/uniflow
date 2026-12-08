@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_TITLE = 'title';
+
     private const FIELD_KEY_PREPARE = 'prepare';
 
     private const FIELD_KEY_COMPLETED_AT = 'completed_at';
@@ -116,7 +118,7 @@ final class Bot
 
     public const FIELDS = ['title', 'subject', 'deadline', 'estimated_minutes', 'importance'];
     private const LABELS = [
-        'title' => 'Название',
+        self::FIELD_KEY_TITLE => 'Название',
         self::FIELD_KEY_SUBJECT => 'Предмет',
         self::FIELD_KEY_DEADLINE => 'Дедлайн',
         self::FIELD_KEY_ESTIMATED_MINUTES => 'Длительность',
