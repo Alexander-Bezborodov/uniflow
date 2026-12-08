@@ -224,7 +224,7 @@ final class Worker
                     ? self::remainingMinutes((int) ceil($seconds / 60), $english)
                     : ($english ? "No more than $hours hours left." : "Осталось не более $hours ч.");
                 $payload = [
-                    'chat_id' => (int) $t[self::FIELD_KEY_USER_ID],
+                    self::FIELD_KEY_CHAT_ID => (int) $t[self::FIELD_KEY_USER_ID],
                     'text' => Emojis::render(
                         ($english ? '⚠ <b>Deadline approaching</b>' : '⚠ <b>Дедлайн приближается</b>') . "\n" .
                             Emojis::escape($t['title']) .
