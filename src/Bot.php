@@ -295,7 +295,7 @@ final class Bot
                             ? '⏳ GigaChat is preparing an explanation...'
                             : '⏳ GigaChat готовит объяснение...',
                     ),
-                    'parse_mode' => 'HTML',
+                    self::FIELD_KEY_PARSE_MODE => 'HTML',
                 ],
             ];
         }
