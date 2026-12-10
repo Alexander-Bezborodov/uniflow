@@ -288,7 +288,7 @@ final class Bot
             return [
                 'method' => 'editMessageText',
                 self::FIELD_KEY_PAYLOAD => [
-                    'chat_id' => $from['id'],
+                    self::FIELD_KEY_CHAT_ID => $from['id'],
                     self::FIELD_KEY_MESSAGE_ID => $u['callback_query']['message']['message_id'],
                     'text' => Emojis::render(
                         $language === 'en'
