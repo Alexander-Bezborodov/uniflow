@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_SOURCE = 'source';
+
     private const FIELD_KEY_TITLE = 'title';
 
     private const FIELD_KEY_PREPARE = 'prepare';
@@ -181,7 +183,7 @@ final class Bot
         $this->db->setCache('ai_rate_' . $from['id'], (string) time());
         try {
             if ($parse) {
-                return [self::FIELD_KEY_DRAFTS => Parser::ai($this->ai, $text, $now), 'source' => 'GigaChat'];
+                return [self::FIELD_KEY_DRAFTS => Parser::ai($this->ai, $text, $now), self::FIELD_KEY_SOURCE => 'GigaChat'];
             }
             $plan = array_slice(Planner::plan($this->db->tasks($from['id']), $now), 0, 3);
             if (!$plan) {
