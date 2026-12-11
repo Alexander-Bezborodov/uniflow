@@ -133,7 +133,7 @@ final class Database
         try {
             $pdo->exec(
                 'CREATE DATABASE IF NOT EXISTS `' .
-                    $settings['name'] .
+                    $settings[self::FIELD_KEY_NAME] .
                     '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci',
             );
         } catch (\PDOException $e) {
