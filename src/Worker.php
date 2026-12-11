@@ -287,7 +287,7 @@ final class Worker
         }
         if ($r['method'] === 'sendTaskCalendar') {
             try {
-                $profile = $this->db->one('SELECT language FROM users WHERE telegram_id=?', [(int) $p['chat_id']]);
+                $profile = $this->db->one('SELECT language FROM users WHERE telegram_id=?', [(int) $p[self::FIELD_KEY_CHAT_ID]]);
                 $loading = [
                     'chat_id' => $p['chat_id'],
                     'text' => Emojis::render(($profile['language'] ?? 'ru') === 'en'
