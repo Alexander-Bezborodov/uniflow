@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Database
 {
+    private const FIELD_KEY_DEADLINE = 'deadline';
+
     private const FIELD_KEY_ESTIMATED_MINUTES = 'estimated_minutes';
 
     private const FIELD_KEY_TITLE = 'title';
@@ -414,7 +416,7 @@ final class Database
                         $task['user_id'],
                         $task[self::FIELD_KEY_TITLE],
                         $task['subject'] ?? null,
-                        $task['deadline'],
+                        $task[self::FIELD_KEY_DEADLINE],
                         (int) ($task[self::FIELD_KEY_ESTIMATED_MINUTES] ?? 60),
                         (int) ($task['duration_visible'] ?? 1),
                         (int) ($task['importance'] ?? 2),
