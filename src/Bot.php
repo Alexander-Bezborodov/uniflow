@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Bot
 {
+    private const FIELD_KEY_ADD = 'add';
+
     private const FIELD_KEY_SOURCE = 'source';
 
     private const FIELD_KEY_TITLE = 'title';
@@ -1723,7 +1725,7 @@ final class Bot
             return;
         }
         $texts = $this->language === 'en' ? [
-            'add' => "➕ <b>Adding a task</b>\nTap " . '"Add task"' . ' and send the task in one message. One task is saved immediately; multiple tasks can be reviewed before saving.',
+            self::FIELD_KEY_ADD => "➕ <b>Adding a task</b>\nTap " . '"Add task"' . ' and send the task in one message. One task is saved immediately; multiple tasks can be reviewed before saving.',
             self::FIELD_KEY_TASKS => "📚 <b>Working with tasks</b>\nOpen " . '"All tasks"' . ' and select a task to complete, edit, or delete it.',
             'reminders' => "⏰ <b>Reminders</b>\nThe bot reminds you as the deadline approaches. You can turn reminders off in settings.",
             'gigachat' => "✨ <b>GigaChat</b>\nGigaChat finds tasks in your text, improves their names, and helps you decide where to start.",
