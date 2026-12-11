@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Dates
 {
+    private const FIELD_KEY_SUBJECT = 'subject';
+
     private const FIELD_KEY_IMPORTANCE = 'importance';
 
     private const FIELD_KEY_ESTIMATED_MINUTES = 'estimated_minutes';
@@ -288,7 +290,7 @@ final class Dates
             throw new \InvalidArgumentException('Название: от 1 до 200 символов.');
         }
         if (
-            isset($t['subject']) &&
+            isset($t[self::FIELD_KEY_SUBJECT]) &&
             (!is_string($t['subject']) ||
                 mb_strlen($t['subject']) > 100 ||
                 trim($t['subject']) === '')
