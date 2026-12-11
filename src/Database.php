@@ -99,7 +99,7 @@ final class Database
             throw new \RuntimeException('Set DB_HOST in .env');
         }
         if (
-            !ctype_digit($settings['port']) ||
+            !ctype_digit($settings[self::FIELD_KEY_PORT]) ||
             (int) $settings['port'] < 1 ||
             (int) $settings['port'] > 65535
         ) {
