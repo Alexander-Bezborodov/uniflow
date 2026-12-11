@@ -1013,7 +1013,7 @@ final class Bot
 
     private function applyDuration(int $minutes, bool $visible): void
     {
-        $index = (int) $this->s['duration_index'];
+        $index = (int) $this->s[self::FIELD_KEY_DURATION_INDEX];
         $this->s['drafts'][$index]['estimated_minutes'] = $minutes;
         $this->s['drafts'][$index]['duration_visible'] = (int) $visible;
         unset($this->s['duration_index']);
