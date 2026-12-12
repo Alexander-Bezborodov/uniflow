@@ -160,7 +160,7 @@ final class GigaChat
             if ($r[self::FIELD_KEY_STATUS] === 401 && $i === 0) {
                 continue;
             }
-            if ($r['status'] !== 200) {
+            if ($r[self::FIELD_KEY_STATUS] !== 200) {
                 throw new \RuntimeException('completion_error');
             }
             $text = $r[self::FIELD_KEY_DATA]['choices'][0]['message']['content'] ?? null;
