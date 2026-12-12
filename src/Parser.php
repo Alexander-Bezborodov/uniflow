@@ -114,7 +114,7 @@ final class Parser
         );
         if (
             !isset($r[self::FIELD_KEY_TASKS]) ||
-            !is_array($r['tasks']) ||
+            !is_array($r[self::FIELD_KEY_TASKS]) ||
             !$r['tasks'] ||
             count($r['tasks']) > 10
         ) {
