@@ -302,7 +302,7 @@ final class Dates
             !is_string($t[self::FIELD_KEY_DEADLINE]) ||
             !preg_match(
                 '~^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$~D',
-                $t['deadline'],
+                $t[self::FIELD_KEY_DEADLINE],
             ) ||
             strtotime($t['deadline']) <= $now->getTimestamp()
         ) {
