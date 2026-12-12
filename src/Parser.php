@@ -181,7 +181,7 @@ final class Parser
                 }
             }
             if (
-                isset($t['estimated_minutes']) &&
+                isset($t[self::FIELD_KEY_ESTIMATED_MINUTES]) &&
                 is_int($t['estimated_minutes']) &&
                 $t['estimated_minutes'] >= 1 &&
                 $t['estimated_minutes'] <= 240
