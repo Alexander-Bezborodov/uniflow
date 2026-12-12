@@ -822,7 +822,7 @@ final class Bot
                 $this->l('Задача ', 'Task ') .
                 ($this->s[self::FIELD_KEY_INDEX] + 1) .
                 '/' .
-                count($this->s['drafts']) .
+                count($this->s[self::FIELD_KEY_DRAFTS]) .
                 "\n" .
                 $text;
         }
