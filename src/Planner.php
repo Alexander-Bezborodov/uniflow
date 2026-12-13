@@ -48,7 +48,7 @@ final class Planner
             return [
                 -self::priority($a, $now),
                 strtotime($a['deadline']),
-                -(int) $a['importance'],
+                -(int) $a[self::FIELD_KEY_IMPORTANCE],
                 -(int) $a[self::FIELD_KEY_ESTIMATED_MINUTES],
                 (int) $a[self::FIELD_KEY_ID],
             ] <=> [
