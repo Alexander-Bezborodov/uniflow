@@ -71,7 +71,7 @@ final class Planner
         $priority = $language === 'en'
             ? ['', '🟢 Low', '🟡 Medium', '🔴 High']
             : ['', '🟢 Низкий', '🟡 Средний', '🔴 Высокий'];
-        $subject = isset($t[self::FIELD_KEY_SUBJECT]) && trim((string) $t['subject']) !== ''
+        $subject = isset($t[self::FIELD_KEY_SUBJECT]) && trim((string) $t[self::FIELD_KEY_SUBJECT]) !== ''
             ? "\n" .
                 ($language === 'en' ? 'Subject: ' : 'Предмет: ') .
                 Emojis::escape($t['subject'])
