@@ -1000,7 +1000,7 @@ final class Bot
         $this->say($text, Emojis::inline([
             [
                 [$this->l('До 10 минут', 'Up to 10 min'), 'duration:' . $this->s[self::FIELD_KEY_TOKEN] . ':10'],
-                [$this->l('До 60 минут', 'Up to 60 min'), 'duration:' . $this->s['token'] . ':60'],
+                [$this->l('До 60 минут', 'Up to 60 min'), 'duration:' . $this->s[self::FIELD_KEY_TOKEN] . ':60'],
             ],
             [
                 [$this->l('Больше 120 минут', 'More than 120 min'), 'duration:' . $this->s['token'] . ':180'],
