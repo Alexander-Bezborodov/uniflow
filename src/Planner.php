@@ -55,7 +55,7 @@ final class Planner
                 -self::priority($b, $now),
                 strtotime($b['deadline']),
                 -(int) $b['importance'],
-                -(int) $b['estimated_minutes'],
+                -(int) $b[self::FIELD_KEY_ESTIMATED_MINUTES],
                 (int) $b[self::FIELD_KEY_ID],
             ];
         });
