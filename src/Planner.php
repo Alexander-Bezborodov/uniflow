@@ -6,6 +6,8 @@ namespace UniFlow;
 
 final class Planner
 {
+    private const FIELD_KEY_DEADLINE = 'deadline';
+
     private const FIELD_KEY_IMPORTANCE = 'importance';
 
     private const FIELD_KEY_DURATION_VISIBLE = 'duration_visible';
@@ -18,7 +20,7 @@ final class Planner
 
     public static function priority(array $t, \DateTimeImmutable $now): int
     {
-        $h = (strtotime($t['deadline']) - $now->getTimestamp()) / 3600;
+        $h = (strtotime($t[self::FIELD_KEY_DEADLINE]) - $now->getTimestamp()) / 3600;
         if ($h <= 0) {
             return 5;
         }
