@@ -89,7 +89,7 @@ final class Worker
             $thinking = $this->bot->thinking($u);
             if ($thinking !== null) {
                 try {
-                    $result = $this->telegram->request($thinking[self::FIELD_KEY_METHOD], $thinking['payload']);
+                    $result = $this->telegram->request($thinking[self::FIELD_KEY_METHOD], $thinking[self::FIELD_KEY_PAYLOAD]);
                     if (!empty($result[self::FIELD_KEY_OK])) {
                         $thinkingMessageId = $thinking['method'] === 'sendMessage'
                             ? ($result[self::FIELD_KEY_RESULT][self::FIELD_KEY_MESSAGE_ID] ?? null)
