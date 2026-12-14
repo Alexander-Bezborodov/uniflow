@@ -342,7 +342,7 @@ final class Worker
         try {
             $result = $this->telegram->request($r['method'], $p);
         } catch (\Throwable $e) {
-            $result = ['ok' => false, self::FIELD_KEY_ERROR_CODE => 503];
+            $result = [self::FIELD_KEY_OK => false, self::FIELD_KEY_ERROR_CODE => 503];
         }
         if (!empty($result['ok'])) {
             $this->db->transaction(function () use ($r): void {
