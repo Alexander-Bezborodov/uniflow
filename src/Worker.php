@@ -189,7 +189,7 @@ final class Worker
                     ]]),
                 ];
                 $this->db->out('sendMessage', $payload, [
-                    self::FIELD_KEY_ID => (int) $t['id'],
+                    self::FIELD_KEY_ID => (int) $t[self::FIELD_KEY_ID],
                     self::FIELD_KEY_REVISION => (int) $t['revision'],
                     self::FIELD_KEY_HOURS => 0,
                 ]);
