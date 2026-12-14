@@ -183,7 +183,7 @@ final class Worker
                             Dates::label($t[self::FIELD_KEY_DEADLINE], $now),
                     ),
                     self::FIELD_KEY_PARSE_MODE => 'HTML',
-                    'reply_markup' => Emojis::inline([[
+                    self::FIELD_KEY_REPLY_MARKUP => Emojis::inline([[
                         [$english ? 'Reschedule' : 'Перенести', 'task:reschedule:' . $t[self::FIELD_KEY_ID]],
                         [$english ? '✅ Complete' : '✅ Выполнено', 'task:done:' . $t[self::FIELD_KEY_ID]],
                     ]]),
