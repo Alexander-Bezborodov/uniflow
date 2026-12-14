@@ -295,7 +295,7 @@ final class Worker
                         : '⏳ Показываем календарь...'),
                     'parse_mode' => 'HTML',
                 ];
-                if (isset($p['message_id'])) {
+                if (isset($p[self::FIELD_KEY_MESSAGE_ID])) {
                     $loading['message_id'] = $p['message_id'];
                     $loading['reply_markup'] = ['inline_keyboard' => []];
                 }
