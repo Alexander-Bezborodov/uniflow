@@ -834,7 +834,7 @@ final class Bot
         $f = $this->s['field'];
         $i = $this->s[self::FIELD_KEY_INDEX];
         $mode = $this->s['mode'];
-        $draft = $this->s['drafts'][$i];
+        $draft = $this->s[self::FIELD_KEY_DRAFTS][$i];
         $keep = in_array($text, ['Оставить', 'Keep'], true) && in_array($mode, ['edit', 'saved_edit'], true);
         if ($keep) {
             $value = $draft[$f] ?? null;
